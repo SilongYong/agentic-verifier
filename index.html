@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic Verification for Faithful Image Editing</title>
+<meta name="description" content="An agentic verifier that builds task-specific verification recipes and runs them with specialized tools to judge image edits.">
+<link rel="stylesheet" href="static/css/style.css?v=1797461655">
+<script src="static/js/examples.js?v=1797461655"></script>
+<script src="static/js/cases.js?v=1797461655"></script>
+<script src="static/js/page.js?v=1797461655"></script>
+</head>
+<body>
+
+<nav class="nav"><div class="inner">
+  <span class="brand">Agentic Verifier</span>
+  <a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="#video">Video</a><a href="#bibtex">BibTeX</a>
+</div></nav>
+
+<header class="wrap">
+  <h1 class="title"><span class="hl">Agentic Verification</span><br>for Faithful Image Editing</h1>
+  <div class="authors">
+    <span>Silong Yong<sup>1,2</sup></span>, &nbsp;<span>Yu Duan<sup>2,3</sup></span>, &nbsp;<span>Yilin Wang<sup>2</sup></span>, &nbsp;<span>Mang Tik Chiu<sup>2</sup></span>, &nbsp;<span>Ayush Shrivastava<sup>2</sup></span>,
+    &nbsp;<span>Zhixin Shu<sup>2</sup></span>, &nbsp;<span>Yuqian Zhou<sup>2</sup></span>, &nbsp;<span>Xu Ma<sup>2</sup></span>, &nbsp;<span>Ding Liu<sup>2</sup></span>, &nbsp;<span>Lingzhi Zhang<sup>2</sup></span>,
+    &nbsp;<span>Eli Shechtman<sup>2</sup></span>, &nbsp;<span>Sohrab Amirghodsi<sup>2</sup></span>, &nbsp;<span>Yaqi Xie<sup>4</sup></span>, &nbsp;<span>Katia Sycara<sup>1</sup></span>, &nbsp;<span>Xiaohang Zhan<sup>2,&dagger;</sup></span>
+  </div>
+  <div class="affil"><sup>1</sup>Carnegie Mellon University &nbsp; <sup>2</sup>Adobe &nbsp; <sup>3</sup>MIT &nbsp; <sup>4</sup>UIUC &nbsp;&nbsp; <sup>&dagger;</sup>Project Leader</div>
+  <div class="buttons">
+    <span class="btn disabled" title="Coming soon"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM14 3v5h5"/></svg>Paper</span>
+    <span class="btn disabled" title="Coming soon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2"/></svg>arXiv</span>
+    <span class="btn disabled" title="Coming soon"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>Code</span>
+    <span class="btn disabled" title="Coming soon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 7v5c0 1.7 3.6 3 8 3s8-1.3 8-3V7c0 1.7-3.6 3-8 3S4 8.7 4 7zm0 7v5c0 1.7 3.6 3 8 3s8-1.3 8-3v-5c0 1.7-3.6 3-8 3s-8-1.3-8-3z"/></svg>Dataset</span>
+    <a class="btn" href="#video"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Video</a>
+  </div>
+  <div class="btn-note">Paper, code and dataset coming soon.</div>
+
+  <div class="teaser">
+    <div class="vdemo" id="teaser-demo"></div>
+    <p class="caption"><b>Try it: ask the VLM judge, then run our verifier.</b> A direct VLM judge scores this edit 0.82 and passes it, but the vase is still visible in the mirror.
+      Our agentic verifier writes task-specific checks from the source image and the instruction, runs each check with a specialized tool,
+      and gates the score on essential requirements: the failed mirror check drops the score to 0.21.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="abstract">
+  <h2>Abstract</h2>
+  <div class="abstract">
+    <p>Faithful image editing requires fulfilling the requested changes while preserving unrelated content. Existing VLM-based judges often miss
+      subtle spatial shifts, tonal drift, and local artifacts. Reliable verification therefore requires task-specific checks beyond holistic judgments.
+      We introduce an agentic verifier that constructs candidate-independent, task-specific verification recipes from the source image and editing
+      instruction. Each recipe combines gate-pass requirements and soft-scored checks, executed through specialized visual and measurement tools to
+      assess both requested changes and unintended alterations. On human-annotated editing pairs, our verifier achieves 84% precision in identifying
+      acceptable edits, outperforming the strongest baseline by 9 percentage points at a matched retention rate. The same frozen verifier supports
+      training data filtering, best-of-K selection, reinforcement learning, and agentic refinement. Filtering training data with our verifier
+      improves data quality suggested by human preference. In best-of-K selection, it improves spatial accuracy and content preservation as K increases
+      while maintaining strong performance on general image editing. As an RL reward, it matches Edit-R1 on overall editing quality while better
+      preserving unedited content, and reduces camera rotation error on SpatialEdit-Bench by 23%. In recursive self-improvement, it raises the held-out
+      Flex-RSI score from 56.4 to 61.2, compared with 59.8 for the strongest baseline reward.</p>
+    <ul>
+      <li><b>Candidate-independent recipes.</b> Verification planning is decoupled from evaluation: recipes are constructed from the source image and
+        instruction without observing candidate edits, and results are aggregated with fixed scoring and acceptance rules, ensuring consistent judgments across candidates.</li>
+      <li><b>Specialized tools with gating.</b> Checks run through specialized tools for semantics, text, objects, color, layout, 3D, motion,
+        preservation, identity and quality. Failures on essential gate-pass requirements cannot be compensated for by high soft scores.</li>
+      <li><b>One verifier, four applications.</b> The same frozen verifier filters 1.8M training pairs down to 711K, selects
+        better edits in best-of-K sampling, serves as an RL reward that cuts camera-rotation error on SpatialEdit-Bench by 23%, and raises the
+        held-out score of recursive self-improvement from 56.4 to 61.2.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="method">
+  <h2>Methodology</h2>
+  <h3>Recipe construction and execution</h3>
+  <p>Given the source image and instruction, the agent constructs a recipe under predefined authoring rules. It selects relevant tools
+    and specifies checks for requested changes and preserved content, including their arguments, inspection regions, score mappings, and thresholds.
+    Each check is assigned as either a <b>gate-pass</b> or a weighted <b>soft</b> check. Before evaluating candidates, the agent tests the recipe on the
+    unedited source, which should fail instructions requiring visible changes. The same fixed recipe is then executed on every candidate, and scores are
+    combined with a fixed aggregation rule: the geometric mean over gate checks multiplied by the weighted mean over soft checks. The multiplicative gate term
+    penalizes failures on essential requirements that cannot be compensated for by high soft scores.</p>
+  <figure><img src="static/fig/fig02_system_v5.svg" alt="System overview">
+    <figcaption>The verifier derives a recipe of checks from the source image and instruction alone before seeing any edit. The same fixed recipe is then
+      executed with perception tools on every candidate, yielding decisions, per-check evidence, and textual feedback.</figcaption></figure>
+
+  <h3>Specialized tools</h3>
+  <div class="two">
+    <div>
+      <p>Our verifier uses a predefined library of visual and executable tools that provide complementary evidence for instruction satisfaction,
+        content preservation, and editing artifacts: Qwen3-VL and SigLIP2 (semantic), PaddleOCR (text), SAM&nbsp;3 (objects), CIELAB (color),
+        SIFT and Canny (layout), VGGT and Depth-Anything-V2 (3D), RAFT (motion), DINOv2 and LPIPS (preserve), ArcFace and DINOv2 (identity), and
+        MANIQA and TOPIQ (quality).</p>
+      <p>Each tool exposes a structured interface and calibration notes covering unchanged images, benign perturbations, and representative editing failures.
+        Across 38,026 recipes, 55.3% of checks focus on preserving unedited content.</p>
+    </div>
+    <figure><img src="static/fig/fig_tools.svg" alt="Tool families"></figure>
+  </div>
+</section>
+
+<section id="results">
+  <h2>Results</h2>
+
+  <h3>Agreement with human judgments</h3>
+  <p>On 1,000 held-out human-annotated pairs (633 acceptable), every learned filter keeps the same number of pairs as ours (437, 43.7%) for controlled comparison.
+    Our verifier reaches 0.84 precision, 9 percentage points above the strongest baseline, and reduces the proportion of unacceptable pairs from 36.7% to 16.0%.
+    "VLM judge" is the same model as ours, Qwen3.8-27B, used without our framework.</p>
+  <table class="res">
+    <tr><th>Filter</th><th>Precision &uarr;</th><th>Recall &uarr;</th></tr>
+    <tr><td>EditScore</td><td>0.62</td><td>0.43</td></tr>
+    <tr><td>VIEScore</td><td>0.70</td><td>0.48</td></tr>
+    <tr><td>VLM judge</td><td>0.71</td><td>0.49</td></tr>
+    <tr><td>EditReward-MiMo</td><td>0.74</td><td>0.51</td></tr>
+    <tr><td>EditReward-Qwen</td><td>0.75</td><td>0.52</td></tr>
+    <tr class="ours"><td>Ours</td><td>0.84</td><td>0.58</td></tr>
+  </table>
+
+  <h3>Verification examples</h3>
+  <p>22 held-out pairs with human labels. For each pair, compare the direct VLM judge (Qwen3.8, no tools) with our verifier, then reveal the human label.
+    Cases 1&ndash;14 are edits the VLM judge keeps but annotators reject. Many of these only shift or rescale the unedited content, which is hard to see side by side, so switch to <b>Blink</b>.
+    Cases 15&ndash;22 are acceptable edits the VLM judge rejects.</p>
+  <div class="vdemo" id="results-demo"></div>
+
+  <h3>Application 1 &middot; Training data filtering</h3>
+  <div class="stat-row">
+    <div class="stat"><b>1,811,018</b><span>editing pairs verified</span></div>
+    <div class="stat"><b>711,388</b><span>kept (39.3%)</span></div>
+  </div>
+  <p>We collect image editing pairs from ConceptEdit, ScaleEdit, NHR-Edit, PICA, and CompBench, covering 19 editing categories, and retain those
+    that meet the acceptance criteria. We use the same verifier and thresholds across all datasets and categories.</p>
+  <figure><img src="static/fig/fig03_dataset_v3.svg" alt="Dataset overview">
+    <figcaption>Number of editing pairs before and after verifier filtering across source datasets and editing categories, together with the human audit of keep and discard decisions.</figcaption></figure>
+  <figure><div id="filter-grid"></div>
+    <figcaption>Discarded pairs often look plausible but fail on the details: faces that lose their identity, a requested object never added, or the requested text never rendered.</figcaption></figure>
+
+  <h3>Application 2 &middot; Best-of-K selection</h3>
+  <p>We perform best-of-K selection over candidates from eight editing models across five benchmarks, with up to K&nbsp;=&nbsp;32 candidates per
+    instruction. In 512 blind comparisons, our verifier achieves a human win rate of 0.52 at K&nbsp;=&nbsp;16 against random selection, while all baselines remain below 0.5.</p>
+  <figure><img src="static/fig/fig04.svg" alt="Best-of-K results">
+    <figcaption>(a) Human preference against random selection. (b) SpatialEdit-Bench spatial precision. (c) PICABench preservation consistency.
+      (d) GEdit-Bench general editing quality. Our verifier improves selection as K increases, particularly on precision-sensitive tasks.</figcaption></figure>
+  <figure><div class="gallery" id="bok-gallery"></div>
+    <figcaption>Each column shows the candidate picked by that judge among K samples. Other judges prefer edits that move the wrong object or recolor more than was asked.</figcaption></figure>
+
+  <h3>Application 3 &middot; Reward for reinforcement learning</h3>
+  <div class="two">
+    <table class="res">
+      <tr><th colspan="5" style="text-align:center">Qwen-Image-Edit on CE-Bench (&uarr;)</th></tr>
+      <tr><th>Reward</th><th>IF</th><th>VQ</th><th>NC</th><th>Overall</th></tr>
+      <tr><td>None (base)</td><td>75.98</td><td>73.23</td><td>71.33</td><td>73.51</td></tr>
+      <tr><td>Edit-R1 (MLLM)</td><td>79.62</td><td>74.69</td><td>70.82</td><td>75.04</td></tr>
+      <tr class="ours"><td>Ours (verifier)</td><td>79.26</td><td>74.34</td><td>72.02</td><td>75.21</td></tr>
+    </table>
+    <table class="res">
+      <tr><th colspan="5" style="text-align:center">FLUX.2-klein on SpatialEdit-Bench (&darr;)</th></tr>
+      <tr><th>Reward</th><th>VE</th><th>VE<sub>xyz</sub></th><th>VE<sub>ypr</sub></th><th>FE</th></tr>
+      <tr><td>None (base)</td><td>0.855</td><td>1.102</td><td>0.607</td><td>11.46</td></tr>
+      <tr class="ours"><td>Ours (verifier)</td><td>0.793</td><td>1.118</td><td>0.468</td><td>11.26</td></tr>
+    </table>
+  </div>
+  <p>As an RL reward, our verifier matches Edit-R1 on overall editing quality while better preserving unedited content (NC), and reduces camera rotation
+    error (VE<sub>ypr</sub>) on SpatialEdit-Bench by 23%. IF: instruction following; VQ: visual quality; NC: non-edited-region consistency.</p>
+  <figure><div class="gallery" id="rl-gallery"></div>
+    <figcaption>Training with our verifier teaches the editor to change only what was asked. Scores: judge ratings (0&ndash;10) of instruction following (IF), visual quality (VQ) and preservation (PR).</figcaption></figure>
+
+  <h3>Application 4 &middot; Recursive self-improvement</h3>
+  <div class="two">
+    <div>
+      <p>We evaluate our verifier as the feedback provider in Flex-RSI, where an agent iteratively improves an image-editing pipeline. The improver,
+        optimization budget, and evaluation protocol are fixed across all feedback methods, and final pipelines are evaluated on 280 held-out instructions.
+        Our verifier improves the starter pipeline by 4.8 points, while plain VLM judges provide little improvement. Improvements are most evident in
+        removal, multi-object, and background edits.</p>
+      <div class="stat-row">
+        <div class="stat"><b>56.4 &rarr; 61.2</b><span>held-out Flex-RSI score</span></div>
+        <div class="stat"><b>59.8</b><span>strongest baseline reward</span></div>
+      </div>
+    </div>
+    <figure><img src="static/fig/fig05b_ours_rsi.svg" alt="RSI examples">
+      <figcaption>Verifier-guided refinement. Qualitative examples of how our verifier provides feedback for fixing wrong initial edits.</figcaption></figure>
+  </div>
+  <figure><div id="rsi-grid"></div>
+    <figcaption>Same editing budget, different feedback sources. Only our verifier keeps reporting that the rabbit is gone but the region was not inpainted.</figcaption></figure>
+</section>
+
+<section id="video">
+  <h2>Demo Video</h2>
+  <div class="video-box" id="demo-box"><video src="static/video/demo_video.mp4" controls playsinline preload="metadata" poster="static/video/demo_poster.jpg"></video></div>
+  <script>
+    // Set to the YouTube video ID after upload (e.g. "dQw4w9WgXcQ"); the local MP4 is shown until then.
+    const YOUTUBE_ID = "";
+    if (YOUTUBE_ID) document.getElementById("demo-box").innerHTML =
+      `<iframe src="https://www.youtube.com/embed/${YOUTUBE_ID}?rel=0" title="Demo video" frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+  </script>
+</section>
+
+<section id="bibtex">
+  <h2>BibTeX</h2>
+  <pre class="bib">@article{yong2026agentic,
+  title   = {Agentic Verification for Faithful Image Editing},
+  author  = {Yong, Silong and Duan, Yu and Wang, Yilin and Chiu, Mang Tik and Shrivastava, Ayush and
+             Shu, Zhixin and Zhou, Yuqian and Ma, Xu and Liu, Ding and Zhang, Lingzhi and
+             Shechtman, Eli and Amirghodsi, Sohrab and Xie, Yaqi and Sycara, Katia and Zhan, Xiaohang},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre>
+</section>
+
+</main>
+<footer>Page layout inspired by the <a href="https://evergreen0929.github.io/projects/uniser.html">UniSER</a> project page.</footer>
+</body>
+</html>
