@@ -37,3 +37,10 @@ static/js/cases.js         verification examples: held-out pairs with the direct
 static/js/examples.js      teaser/filter/best-of-K/RL/RSI data
 static/video/              demo_video.mp4 (final) and its poster
 ```
+
+## Hosting (GitHub Pages)
+
+The repo is ready for GitHub Pages as-is: `index.html` is at the root, all asset paths are relative,
+and `.nojekyll` disables Jekyll processing. To publish, make the repo public, then
+Settings → Pages → Source: "Deploy from a branch", Branch: `main`, folder `/ (root)`.
+The page will be served at `https://silongyong.github.io/agentic-verifier/`.
