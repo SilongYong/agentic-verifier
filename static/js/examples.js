@@ -5,7 +5,7 @@ const AUTHORS = [
   ['Zhixin Shu', '2'], ['Yuqian Zhou', '2'], ['Xu Ma', '2'], ['Ding Liu', '2'], ['Lingzhi Zhang', '2'],
   ['Eli Shechtman', '2'], ['Sohrab Amirghodsi', '2'], ['Yaqi Xie', '4'], ['Katia Sycara', '1'], ['Xiaohang Zhan', '2,\u2020'],
 ];
-const AFFIL = '<sup>1</sup>Carnegie Mellon University &nbsp; <sup>2</sup>Adobe &nbsp; <sup>3</sup>MIT &nbsp; <sup>4</sup>UIUC &nbsp;&nbsp; <sup>\u2020</sup>Project Leader';
+const AFFIL = '<sup>1</sup>CMU &nbsp; <sup>2</sup>Adobe &nbsp; <sup>3</sup>MIT &nbsp; <sup>4</sup>UIUC &nbsp;&nbsp; <sup>\u2020</sup>Project Leader';
 
 const TEASER = {
   src: IMG + 'fig01_teaser_v3_00.jpg', edit: IMG + 'fig01_teaser_v3_01.jpg', instr: 'Remove the vase.',
